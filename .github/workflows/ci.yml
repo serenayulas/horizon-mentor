@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover tests -v
+
+      - name: Settings file is valid JSON
+        run: python -m json.tool .claude/settings.json
+
+      - name: SessionStart hook on a fresh clone
+        shell: bash
+        run: |
+          export CLAUDE_PROJECT_DIR="$PWD"
+          output=$(bash -c "$(python -c "import json;print(json.load(open('.claude/settings.json'))['hooks']['SessionStart'][0]['hooks'][0]['command'])")")
+          echo "$output"
+          echo "$output" | grep -q "Created memory files from templates"
+          echo "$output" | grep -q "Profile is empty"
+
+      - name: Eval cases parse
+        run: python scripts/run_evals.py --list

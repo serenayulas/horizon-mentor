@@ -1,0 +1,24 @@
+# Personal data stays on local machine (see docs/architecture.md).
+# Empty starting files live in templates/memory/ and are committed.
+/memory/
+
+# Eval run output
+evals/results/
+
+# Python
+__pycache__/
+*.pyc
+
+# Exported Claude Code sessions (contain personal data)
+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Obsidian settings if the repository root was opened as a vault
+# (templates/memory/.obsidian/ holds the shipped graph colors and is committed)
+/.obsidian/
+
+# OS files
+.DS_Store
+Thumbs.db

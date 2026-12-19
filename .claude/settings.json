@@ -1,0 +1,27 @@
+{
+  "model": "sonnet",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v python3 >/dev/null 2>&1 && python3 -c \"\" >/dev/null 2>&1; then python3 \"$CLAUDE_PROJECT_DIR/scripts/due.py\"; else python \"$CLAUDE_PROJECT_DIR/scripts/due.py\"; fi",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[horizon-mentor] Save check: if this message holds something new and lasting (a work the user loves or dislikes, a reaction to a suggestion, a new interest, theme, or thread, a choice, a commitment, or a stage change), write it to the matching notes in memory/ in this turn, one edit per note, in their own words. If nothing new, write nothing.'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
