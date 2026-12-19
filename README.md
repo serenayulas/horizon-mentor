@@ -9,6 +9,12 @@ A personal mentor for Claude Code that explores your interests with you, includi
 
 > 🌱 Learn broadly. 🧠 Think deeply. 🛠️ Build continuously.
 
+## 💭 Why It Exists
+
+> *Be plural like the universe.* — Fernando Pessoa
+
+For people with many interests and a direction still waiting to be found. Horizon Mentor helps you find it among the things you already love, and shape them into something real.
+
 ## ⚙️ How It Works
 
 The mentor walks alongside you instead of handing you reports. It knows where you are on your journey, opens each session with where you left off, and agrees on the next step with you:
@@ -46,17 +52,7 @@ To check the setup without Claude, run `python3 scripts/due.py`: it creates the 
 
 ### 🟣 Obsidian (Optional)
 
-In Obsidian, choose **Open folder as vault** and select the `memory` folder (not the repository root). Start from `home`, and open the graph with `Ctrl+G` (`Cmd+G` on macOS); notes are colored by type. No plugins are needed. Details: [`docs/memory.md`](docs/memory.md).
-
-To keep the vault somewhere else, move `memory/` there and link it back:
-
-```bash
-ln -s "/path/to/vault" memory                 # macOS / Linux
-```
-
-```bat
-mklink /J memory "D:\path\to\vault"           :: Windows, no admin needed
-```
+In Obsidian, choose **Open folder as vault** and select the `memory` folder (not the repository root), then open the graph with `Ctrl+G` (`Cmd+G` on macOS). No plugins are needed. What is stored, how to read the graph, and how to keep the vault elsewhere: [`docs/memory.md`](docs/memory.md).
 
 ## 💬 Everyday Use
 
@@ -73,22 +69,7 @@ The mentor answers in the language you write in.
 | 📅 "Let's do a weekly review" | `review` |
 | 💾 `/save` | Sweeps the session and writes anything the mentor missed to memory |
 
-## 🧩 Components
-
-| Component | Type | Purpose |
-| --- | --- | --- |
-| 🗺️ `explore` | Skill | Explore interests together: map, widen, deepen, converge, then go deep on your choice |
-| ♟️ `strategic-thinking` | Skill | Analyze a situation with mental models, or decide between options |
-| 📖 `reading-digest` | Skill | Turn reading into notes and recall questions; three-pass paper reading |
-| 🧠 `learning-science` | Skill | Study plans, spaced reviews, teach-back |
-| 🏗️ `project-builder` | Skill | A few fitting project candidates, a full plan for the one you pick, and sharing it when done |
-| 🧪 `experiment-design` | Skill | Small, time-boxed tests of ideas with thresholds set in advance |
-| 🔁 `review` | Skill | Weekly and monthly reviews of commitments, projects, threads, and your profile |
-| 💾 `save` | Skill (you run it) | `/save` writes what the mentor missed |
-| 🔎 `researcher` | Sub-agent | Curated, verified resources anchored to your taste |
-| 🎨 `muse` | Sub-agent | Wild analogies, inverted constraints, strange-but-real connections |
-| 🥊 `red-teamer` | Sub-agent | Independent critique of a plan you chose |
-| ⏰ Hooks | Scripts | `scripts/due.py` at session start (where you left off, moves for your stage, profile summary, what is due); a one-line save check on every message |
+The full list of skills, sub-agents, and hooks, and why each exists, is in [`docs/architecture.md`](docs/architecture.md).
 
 ## 💸 Token Usage
 
@@ -104,7 +85,7 @@ python3 scripts/run_evals.py --list           # eval cases and expected routes
 python3 scripts/run_evals.py --cases EX-1     # run selected cases (uses your Claude usage)
 ```
 
-Each eval runs in a temporary copy of the repository that never contains your memory or exported sessions. It starts from empty memory, or, for cases marked `Memory: explorer`, from a fictional user in `evals/fixtures/` so the mentor has someone to personalize for. A case passes only if the skills and sub-agents used match the expected route exactly; extra or forbidden calls fail. Responses are saved in `evals/results/` for manual scoring.
+Evals never touch your memory; how they work is described in [`docs/architecture.md`](docs/architecture.md#evaluation).
 
 ## 🤝 Using with Other Agents
 

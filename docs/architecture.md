@@ -75,8 +75,6 @@ Writing memory is a side task, so it is the first thing a model skips, especiall
 2. **A save check on every message.** A `UserPromptSubmit` hook prints one line (about 50 tokens) that brings the trigger table to the model's attention each turn, instead of relying on it remembering a rule deep in a long file.
 3. **`/save`** is a user-run skill (`disable-model-invocation: true`) that sweeps the whole session for anything missed.
 
-The README recommends Sonnet or Opus for mentoring sessions.
-
 ## Personalized Suggestions
 
 Examples picked from the model's own associations tend to be generic ("cult internet classics") and can miss the user's taste entirely. The mentor therefore asks for the user's own references first and shows a concrete example only when the user asks or when it clearly matches a reference or the Taste section of the profile, saying why in one clause. Reactions are recorded (loves and dislikes) so later suggestions build on them. When the user weighs formats or mediums, the mentor relates each to their time, skills, and tools instead of listing generic pros and cons.
@@ -104,15 +102,13 @@ Removed before release because they added complexity without use: a prediction j
 
 `memory/` doubles as an Obsidian vault. Notes use YAML properties and `[[wikilinks]]`, so Obsidian's graph shows the knowledge graph without a separate database: cluster, thread, chosen direction, project, and the concepts and sources it uses. Concepts linked from several projects become hubs that show where interests meet.
 
-Constraints:
+Design constraints (user-facing details are in `docs/memory.md`):
 
 - Only plain Markdown, wikilinks, and properties (no plugin syntax), so everything works without Obsidian.
-- A note is created only for something the user actually works on, which keeps the graph meaningful and the token cost low. Note names are unique across folders.
+- A note is created only for something the user works on or loves, which keeps the graph meaningful and the token cost low.
 - The tables that `due.py` parses stay tables; escaped pipes (`[[Note\|alias]]`) inside cells are supported.
 - Note formats live in `templates/memory/<folder>/README.md` and are not copied into the vault, so a format change reaches existing users and the graph has no stray README nodes.
-- For a rearrangeable mind map, the mentor can write `map/Map.canvas` in the open JSON Canvas format; when updating it, it only adds nodes and never moves the user's.
-- `templates/memory/.obsidian/graph.json` ships graph color groups by note type; it is copied only if the vault has none.
-- A vault elsewhere is supported by linking it to `memory/` (symlink or Windows junction), so no paths change. User-facing details: `docs/memory.md`.
+- A vault elsewhere is linked back as `memory/` (symlink or Windows junction), so no paths in the instructions change.
 
 ## Memory Location
 
@@ -133,7 +129,7 @@ horizon-mentor/
 ├── README.md, CHANGELOG.md, LICENSE
 ├── .github/workflows/ci.yml   unit tests and hook check on every push
 ├── .claude/
-│   ├── settings.json          SessionStart hook
+│   ├── settings.json          hooks and the pinned model
 │   ├── skills/                8 skills (+ references/)
 │   └── agents/                researcher.md, red-teamer.md, muse.md
 ├── scripts/
@@ -144,6 +140,7 @@ horizon-mentor/
 ├── memory/                    git-ignored; created from templates
 ├── evals/
 │   ├── cases.md
+│   ├── fixtures/              fictional users for personalization cases
 │   └── results/               git-ignored run output
 └── docs/
     ├── architecture.md
@@ -156,10 +153,6 @@ horizon-mentor/
 `scripts/run_evals.py` runs each automatic case in `evals/cases.md` with `claude -p` in a temporary copy of the repository. The copy never contains the user's memory, Obsidian settings, or exported sessions; it starts from the empty templates. The runner records which skills and sub-agents were invoked. A case passes only if they match an expected route exactly: extra calls fail, and calls listed under `Forbid` fail with a reason. Responses are saved for manual scoring.
 
 Cases that need a user the mentor already knows set `Memory: <fixture>`: the runner copies a fictional user's notes from `evals/fixtures/<fixture>/` over the templates. Without this, an empty profile sends every case into Discovery and hides the behavior under test. Behaviours that need several turns (converging, closing) are manual cases for now.
-
-## Portability
-
-Skills follow the open Agent Skills format (`SKILL.md` with `name` and `description`), so they are not locked to Claude Code. OpenCode reads `.claude/skills/`; Codex reads `.agents/skills/`. `AGENTS.md` is the shared instruction file. Sub-agents and the hook are Claude Code specific.
 
 ## Open Points to Verify
 

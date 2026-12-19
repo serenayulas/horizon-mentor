@@ -9,6 +9,7 @@ Everything Horizon Mentor knows about you lives in `memory/`: plain Markdown not
 | `profile.md` | Written during Discovery from your answers only; its Taste section collects works you love and ones that leave you cold, so suggestions start from your references. A short summary is printed at the start of every session. `explore` builds the first map of clusters from your interests; `researcher` and `muse` receive your goals, time, learning style, resource preferences, and unrelated interests; `learning-science` skips what you already know; `review` re-confirms sections every few months. |
 | `journey.md` | Your current stage, focus, and next step. Printed at the start of every session, so the mentor opens with where you left off and proposes moves that fit your stage. |
 | `map/` | Your reactions, in your own words, to every door you explored. Later suggestions build on what excited you and avoid what bored you. |
+| `works/` | The books, films, games, and music you love. Examples and doors are anchored to them. |
 | `projects/`, `concepts/`, `sources/` | What you actually built, learned, and read. Plans and reviews start from your real history, not from generic advice. |
 
 Nothing is recorded that you did not say or confirm. Ideas you did not choose are not saved as commitments.
@@ -68,7 +69,6 @@ Open the `memory` folder (not the repository root) with **Open folder as vault**
 
 - **Open it:** press `Ctrl+G` (`Cmd+G` on macOS), or click **Open graph view** in the ribbon, the icon bar on the far left. If you do not see the ribbon, turn on **Settings → Appearance → Show ribbon**. The command palette (`Ctrl+P`, "Open graph view") always works too.
 - **Keep it open:** drag the graph tab into the right sidebar, where it stays across restarts, or right-click the tab and choose **Pin** so it is not closed by accident.
-- **Find the mind map:** `map/Map.canvas`, if you asked for one, is a normal file in the file explorer.
 
 ### Graph View
 
@@ -102,7 +102,7 @@ If the colors do not appear (for example, because you opened the vault before th
 
 ### Canvas Mind Map
 
-If you ask for one during the Map stage, the mentor writes `map/Map.canvas`: clusters with their threads around them. Rearrange it freely. When the mentor updates it, it only adds new nodes and never moves yours.
+If you ask for one during the Map stage, the mentor writes `map/Map.canvas`, a normal file in the file explorer: clusters with their threads and works around them. Rearrange it freely. When the mentor updates it, it only adds new nodes and never moves yours.
 
 ### Properties and Search
 
@@ -111,5 +111,13 @@ Search by property to filter the vault, for example `[status:deepening]` or `[ty
 ## Privacy and Location
 
 - `memory/` is git-ignored: none of it is ever pushed.
-- To keep the vault somewhere else (for example, a synced folder), move it and link it back as `memory/`; see the Obsidian section of the README.
+- To keep the vault somewhere else (for example, a synced folder), move it and link it back as `memory/`:
+
+  ```bash
+  ln -s "/path/to/vault" memory                 # macOS / Linux
+  ```
+
+  ```bat
+  mklink /J memory "D:\path\to\vault"           :: Windows, no admin needed
+  ```
 - Never store passwords, keys, or sensitive personal data in memory.
